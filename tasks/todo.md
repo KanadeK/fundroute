@@ -8,8 +8,8 @@
 - [x] RED/GREEN: exact restricted allocation and unrestricted fill.
 - [x] RED/GREEN: findings and independent small-case oracle.
 - [x] RED/GREEN: CLI, artifacts, canonical verifier, and failure exits.
-- [ ] Add complete/conflict examples and bilingual documentation.
-- [ ] Add CI, release workflow, package scripts, and release gate.
+- [x] Add complete/conflict examples and bilingual documentation.
+- [x] Add CI, release workflow, package scripts, and release gate.
 - [ ] Pass full local release gate and code review.
 - [ ] Verify clean Git identity/contributor history.
 - [ ] Create public repository and push `main`.

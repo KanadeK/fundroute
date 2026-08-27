@@ -16,40 +16,40 @@ expenses. Each phase leaves a runnable, tested state and ends with a commit.
 
 ### Phase 1: Contract and boundary
 
-- [ ] Task 1: Initialize repository metadata, package skeleton, and exact schema documentation.
-- [ ] Task 2: Add failing loader/model tests, then implement strict JSON-to-model parsing.
+- [x] Task 1: Initialize repository metadata, package skeleton, and exact schema documentation.
+- [x] Task 2: Add failing loader/model tests, then implement strict JSON-to-model parsing.
 
 ### Checkpoint: Boundary
 
-- [ ] Focused loader tests pass.
-- [ ] Invalid and duplicate-key examples fail with exit 2.
+- [x] Focused loader tests pass.
+- [x] Invalid and duplicate-key examples fail with exit 2.
 
 ### Phase 2: Exact allocation
 
-- [ ] Task 3: Add failing eligibility/solver tests, including the greedy-overlap trap.
-- [ ] Task 4: Implement deterministic restricted maximum flow, unrestricted fill, and findings.
-- [ ] Task 5: Compare small solver cases against an independent brute-force oracle.
+- [x] Task 3: Add failing eligibility/solver tests, including the greedy-overlap trap.
+- [x] Task 4: Implement deterministic restricted maximum flow, unrestricted fill, and findings.
+- [x] Task 5: Compare small solver cases against an independent brute-force oracle.
 
 ### Checkpoint: Core
 
-- [ ] Solver tests pass.
-- [ ] Complete example covers every cent; conflict example remains explicitly incomplete.
+- [x] Solver tests pass.
+- [x] Complete example covers every cent; conflict example remains explicitly incomplete.
 
 ### Phase 3: User workflow
 
-- [ ] Task 6: Add failing CLI/artifact/verification tests.
-- [ ] Task 7: Implement validate, plan, verify, demo, JSON, CSV, and offline HTML.
-- [ ] Task 8: Add bilingual quick starts, security boundary, troubleshooting, and release notes.
+- [x] Task 6: Add failing CLI/artifact/verification tests.
+- [x] Task 7: Implement validate, plan, verify, demo, JSON, CSV, and offline HTML.
+- [x] Task 8: Add bilingual quick starts, security boundary, troubleshooting, and release notes.
 
 ### Checkpoint: End to end
 
-- [ ] Real subprocess commands return documented codes.
-- [ ] A one-cent plan mutation is rejected.
-- [ ] Artifact bytes are deterministic.
+- [x] Real subprocess commands return documented codes.
+- [x] A one-cent plan mutation is rejected.
+- [x] Artifact bytes are deterministic.
 
 ### Phase 4: Release
 
-- [ ] Task 9: Add CI, packaging, clean-install checks, release automation, and complete gate.
+- [x] Task 9: Add CI, packaging, clean-install checks, release automation, and complete gate.
 - [ ] Task 10: Run review/simplification, resolve findings, and freeze v0.1.0.
 - [ ] Task 11: Commit, publish, verify CI/tag/Release/assets/contributors, then send Gmail.
 
