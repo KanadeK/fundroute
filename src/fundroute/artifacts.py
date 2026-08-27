@@ -13,6 +13,8 @@ from fundroute.loader import load_json_document
 from fundroute.model import LoadedScenario, Scenario
 from fundroute.solver import AllocationPlan, solve
 
+MAX_PLAN_BYTES = 8_388_608
+
 
 class OutputError(ValueError):
     """A stable output-boundary failure suitable for CLI reporting."""
@@ -158,7 +160,7 @@ def _canonical_json(document: dict[str, object]) -> str:
 
 
 def _spreadsheet_text(value: str) -> str:
-    return f"'{value}" if value.startswith(("=", "+", "-", "@")) else value
+    return f"'{value}" if value.lstrip().startswith(("=", "+", "-", "@")) else value
 
 
 def render_allocations_csv(scenario: Scenario, plan: AllocationPlan) -> str:
@@ -203,7 +205,8 @@ def render_allocations_csv(scenario: Scenario, plan: AllocationPlan) -> str:
 
 
 def _money(currency: str, cents: int) -> str:
-    return f"{currency} {cents / 100:,.2f}"
+    units, remainder = divmod(cents, 100)
+    return f"{currency} {units:,}.{remainder:02d}"
 
 
 def render_report_html(scenario: Scenario, plan: AllocationPlan) -> str:
@@ -308,7 +311,7 @@ def write_plan_bundle(loaded: LoadedScenario, plan: AllocationPlan, output: Path
 def verify_plan_file(loaded: LoadedScenario, plan_file: Path) -> AllocationPlan:
     """Recompute a plan and compare it to the supplied canonical JSON value."""
 
-    _, supplied = load_json_document(plan_file)
+    _, supplied = load_json_document(plan_file, maximum_bytes=MAX_PLAN_BYTES)
     plan = solve(loaded.scenario)
     expected = build_plan_document(loaded, plan)
     if supplied != expected:

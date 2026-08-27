@@ -27,6 +27,14 @@ def _run(command: list[str]) -> None:
     subprocess.run(command, cwd=ROOT, check=True)
 
 
+def _validate_release_tag(version: str) -> None:
+    if os.environ.get("GITHUB_REF_TYPE") != "tag":
+        return
+    release_tag = os.environ.get("GITHUB_REF_NAME")
+    if release_tag != f"v{version}":
+        raise ValueError(f"tag {release_tag!r} does not match project version v{version}")
+
+
 def _build_pyz(target: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="fundroute-pyz-") as temporary:
         stage = Path(temporary)
@@ -78,9 +86,10 @@ def main() -> int:
         parser.error(f"output path already exists: {output}")
 
     version = _version()
-    release_tag = os.environ.get("GITHUB_REF_NAME")
-    if release_tag is not None and release_tag != f"v{version}":
-        parser.error(f"tag {release_tag!r} does not match project version v{version}")
+    try:
+        _validate_release_tag(version)
+    except ValueError as error:
+        parser.error(str(error))
 
     output.mkdir(parents=True)
     _run(

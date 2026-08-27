@@ -5,7 +5,7 @@ untrusted JSON/allocation files and untrusted display text opened in HTML or spr
 
 ## Enforced boundaries
 
-- Input is capped at 1 MiB and must be UTF-8 JSON.
+- Case input is capped at 1 MiB and verified allocation JSON at 8 MiB; both must be UTF-8.
 - Duplicate keys, `NaN`/infinity, floats for money, unknown fields, duplicate IDs, invalid dates, unsafe
   identifiers, and excessive collections are rejected.
 - Integer cents have a documented positive upper bound.

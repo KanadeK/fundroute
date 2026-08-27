@@ -82,6 +82,8 @@ the same input bytes and FundRoute version produce byte-identical output.
 
 `verify` reloads the case, recomputes FundRoute's canonical result, and compares it with
 `allocation.json`. It validates FundRoute's plan—not every theoretically valid alternative optimum.
+Case inputs are capped at 1 MiB; verification accepts allocation documents up to 8 MiB so every result
+within the v1 collection bounds can be reloaded while remaining size-bounded.
 
 ## Project structure
 

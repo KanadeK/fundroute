@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -47,7 +48,7 @@ def write_complete_case(tmp_path: Path) -> LoadedScenario:
             },
             {
                 "id": "operating",
-                "name": "=Operating fund",
+                "name": " =Operating fund",
                 "kind": "unrestricted",
                 "available_cents": 2_500,
             },
@@ -115,7 +116,7 @@ def test_csv_neutralizes_formula_cells_and_uses_lf(tmp_path: Path) -> None:
 
     content = render_allocations_csv(loaded.scenario, plan)
 
-    assert "'=Operating fund" in content
+    assert "' =Operating fund" in content
     assert "'+Insurance" in content
     assert "\r\n" not in content
     assert content.endswith("\n")
@@ -123,6 +124,11 @@ def test_csv_neutralizes_formula_cells_and_uses_lf(tmp_path: Path) -> None:
 
 def test_html_escapes_case_text_and_contains_no_script(tmp_path: Path) -> None:
     loaded, plan = make_plan(tmp_path)
+    plan = replace(
+        plan,
+        total_expense_cents=255_999_999_999_999,
+        covered_cents=255_999_999_999_999,
+    )
 
     content = render_report_html(loaded.scenario, plan)
 
@@ -130,6 +136,7 @@ def test_html_escapes_case_text_and_contains_no_script(tmp_path: Path) -> None:
     assert "School kits &lt;script&gt;alert(1)&lt;/script&gt;" in content
     assert "<script" not in content.lower()
     assert "Planning evidence only" in content
+    assert "USD 2,559,999,999,999.99" in content
 
 
 def test_bundle_is_deterministic_and_contains_exactly_three_files(tmp_path: Path) -> None:
@@ -176,3 +183,16 @@ def test_verifier_accepts_canonical_plan_and_rejects_one_cent_mutation(tmp_path:
         verify_plan_file(loaded, plan_file)
 
     assert caught.value.code == "PLAN_MISMATCH"
+
+
+def test_verifier_accepts_plan_sized_json_before_comparing_canonical_data(
+    tmp_path: Path,
+) -> None:
+    loaded, plan = make_plan(tmp_path)
+    document = build_plan_document(loaded, plan)
+    document["untrusted_padding"] = "x" * 1_048_576
+    plan_file = tmp_path / "large-plan.json"
+    plan_file.write_text(json.dumps(document), encoding="utf-8")
+
+    with pytest.raises(PlanMismatch, match="canonical"):
+        verify_plan_file(loaded, plan_file)

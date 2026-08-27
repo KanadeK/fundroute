@@ -91,7 +91,7 @@ See the complete [v1 contract](docs/SPEC.md) and the two committed
 - currency is an explicit uppercase three-letter ISO 4217 code;
 - restricted funds declare at least one program, category, start-date, or end-date rule;
 - every declared rule must match for an expense to be eligible;
-- duplicate JSON keys and IDs, invalid dates, unknown fields, and files over 1 MiB fail fast;
+- duplicate JSON keys and IDs, invalid dates, unknown fields, and case files over 1 MiB fail fast;
 - no input, output, or telemetry leaves the machine.
 
 ## Acceptance

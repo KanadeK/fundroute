@@ -50,7 +50,7 @@ expenses. Each phase leaves a runnable, tested state and ends with a commit.
 ### Phase 4: Release
 
 - [x] Task 9: Add CI, packaging, clean-install checks, release automation, and complete gate.
-- [ ] Task 10: Run review/simplification, resolve findings, and freeze v0.1.0.
+- [x] Task 10: Run review/simplification, resolve findings, and freeze v0.1.0.
 - [ ] Task 11: Commit, publish, verify CI/tag/Release/assets/contributors, then send Gmail.
 
 ## Risks and mitigations

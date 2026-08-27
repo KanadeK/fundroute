@@ -228,15 +228,16 @@ def _scenario(value: object) -> Scenario:
     )
 
 
-def load_json_document(path: Path) -> tuple[bytes, object]:
+def load_json_document(path: Path, *, maximum_bytes: int = MAX_INPUT_BYTES) -> tuple[bytes, object]:
     """Read one bounded UTF-8 JSON document without duplicate keys or NaN values."""
 
     try:
         raw = path.read_bytes()
     except OSError as error:
         raise InputError("INPUT_IO", f"cannot read {path}: {error.strerror or error}") from error
-    if len(raw) > MAX_INPUT_BYTES:
-        raise InputError("FILE_TOO_LARGE", "input exceeds the 1 MiB limit")
+    if len(raw) > maximum_bytes:
+        limit = f"{maximum_bytes // 1_048_576} MiB"
+        raise InputError("FILE_TOO_LARGE", f"JSON document exceeds the {limit} limit")
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError as error:

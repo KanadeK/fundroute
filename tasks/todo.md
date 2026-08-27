@@ -10,7 +10,7 @@
 - [x] RED/GREEN: CLI, artifacts, canonical verifier, and failure exits.
 - [x] Add complete/conflict examples and bilingual documentation.
 - [x] Add CI, release workflow, package scripts, and release gate.
-- [ ] Pass full local release gate and code review.
+- [x] Pass full local release gate and code review.
 - [ ] Verify clean Git identity/contributor history.
 - [ ] Create public repository and push `main`.
 - [ ] Verify remote main CI.

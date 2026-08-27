@@ -49,6 +49,7 @@ dev = [
 
 [tool.pytest.ini_options]
 addopts = ["--strict-config", "--strict-markers", "-p", "no:cacheprovider"]
+pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.coverage.run]
