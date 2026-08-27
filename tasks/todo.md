@@ -7,7 +7,7 @@
 - [x] RED/GREEN: strict input boundary.
 - [x] RED/GREEN: exact restricted allocation and unrestricted fill.
 - [x] RED/GREEN: findings and independent small-case oracle.
-- [ ] RED/GREEN: CLI, artifacts, canonical verifier, and failure exits.
+- [x] RED/GREEN: CLI, artifacts, canonical verifier, and failure exits.
 - [ ] Add complete/conflict examples and bilingual documentation.
 - [ ] Add CI, release workflow, package scripts, and release gate.
 - [ ] Pass full local release gate and code review.

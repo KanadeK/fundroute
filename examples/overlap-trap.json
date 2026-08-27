@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "organization": "Harbor House Youth Services",
+  "as_of": "2026-08-27",
+  "currency": "USD",
+  "funds": [
+    {
+      "id": "youth-flex",
+      "name": "Youth program award",
+      "kind": "restricted",
+      "available_cents": 8000,
+      "restrictions": {
+        "allowed_programs": ["youth"],
+        "allowed_categories": ["supplies", "transport"]
+      }
+    },
+    {
+      "id": "transit-award",
+      "name": "Transit-only award",
+      "kind": "restricted",
+      "available_cents": 5000,
+      "restrictions": {
+        "allowed_programs": ["youth"],
+        "allowed_categories": ["transport"]
+      }
+    },
+    {
+      "id": "operating",
+      "name": "General operating fund",
+      "kind": "unrestricted",
+      "available_cents": 2500
+    }
+  ],
+  "expenses": [
+    {
+      "id": "bus-passes",
+      "description": "August bus passes",
+      "amount_cents": 5000,
+      "program": "youth",
+      "category": "transport",
+      "incurred_on": "2026-08-10"
+    },
+    {
+      "id": "school-kits",
+      "description": "Back-to-school supply kits",
+      "amount_cents": 8000,
+      "program": "youth",
+      "category": "supplies",
+      "incurred_on": "2026-08-11"
+    },
+    {
+      "id": "insurance",
+      "description": "Office insurance",
+      "amount_cents": 2500,
+      "program": "admin",
+      "category": "insurance",
+      "incurred_on": "2026-08-12"
+    }
+  ]
+}

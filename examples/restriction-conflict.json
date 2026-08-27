@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "organization": "Harbor House Youth Services",
+  "as_of": "2026-08-27",
+  "currency": "USD",
+  "funds": [
+    {
+      "id": "youth-grant",
+      "name": "Youth supplies grant",
+      "kind": "restricted",
+      "available_cents": 5000,
+      "restrictions": {
+        "allowed_programs": ["youth"],
+        "allowed_categories": ["supplies"],
+        "starts_on": "2026-08-01",
+        "ends_on": "2026-08-31"
+      }
+    },
+    {
+      "id": "operating",
+      "name": "General operating fund",
+      "kind": "unrestricted",
+      "available_cents": 1000
+    }
+  ],
+  "expenses": [
+    {
+      "id": "school-kits",
+      "description": "Back-to-school supply kits",
+      "amount_cents": 5000,
+      "program": "youth",
+      "category": "supplies",
+      "incurred_on": "2026-08-11"
+    },
+    {
+      "id": "insurance",
+      "description": "Office insurance",
+      "amount_cents": 3000,
+      "program": "admin",
+      "category": "insurance",
+      "incurred_on": "2026-08-12"
+    }
+  ]
+}
