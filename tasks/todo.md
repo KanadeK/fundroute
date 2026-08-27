@@ -5,8 +5,8 @@
 - [x] Freeze objective, non-goals, public commands, exit codes, and success criteria.
 - [x] Initialize Git and package metadata.
 - [x] RED/GREEN: strict input boundary.
-- [ ] RED/GREEN: exact restricted allocation and unrestricted fill.
-- [ ] RED/GREEN: findings and independent small-case oracle.
+- [x] RED/GREEN: exact restricted allocation and unrestricted fill.
+- [x] RED/GREEN: findings and independent small-case oracle.
 - [ ] RED/GREEN: CLI, artifacts, canonical verifier, and failure exits.
 - [ ] Add complete/conflict examples and bilingual documentation.
 - [ ] Add CI, release workflow, package scripts, and release gate.
