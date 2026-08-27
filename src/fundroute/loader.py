@@ -228,8 +228,8 @@ def _scenario(value: object) -> Scenario:
     )
 
 
-def load_scenario(path: Path) -> LoadedScenario:
-    """Load, size-check, parse, and validate one FundRoute v1 case."""
+def load_json_document(path: Path) -> tuple[bytes, object]:
+    """Read one bounded UTF-8 JSON document without duplicate keys or NaN values."""
 
     try:
         raw = path.read_bytes()
@@ -257,4 +257,11 @@ def load_scenario(path: Path) -> LoadedScenario:
         raise InputError(
             "INVALID_JSON", f"malformed JSON at line {error.lineno}, column {error.colno}"
         ) from error
+    return raw, value
+
+
+def load_scenario(path: Path) -> LoadedScenario:
+    """Load, size-check, parse, and validate one FundRoute v1 case."""
+
+    raw, value = load_json_document(path)
     return LoadedScenario(_scenario(value), hashlib.sha256(raw).hexdigest())
