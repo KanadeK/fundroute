@@ -48,6 +48,7 @@ class Scenario:
 
     organization: str
     as_of: date
+    currency: str
     funds: tuple[Fund, ...]
     expenses: tuple[Expense, ...]
 

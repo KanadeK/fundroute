@@ -61,7 +61,7 @@ def expense(
 
 
 def scenario(funds: tuple[Fund, ...], expenses: tuple[Expense, ...]) -> Scenario:
-    return Scenario("Harbor House", date(2026, 8, 27), funds, expenses)
+    return Scenario("Harbor House", date(2026, 8, 27), "USD", funds, expenses)
 
 
 def allocation_map(plan: AllocationPlan) -> dict[tuple[str, str], int]:

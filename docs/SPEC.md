@@ -43,6 +43,7 @@ The JSON root uses `schema_version: 1` and contains:
 
 - `organization`: non-empty display name;
 - `as_of`: ISO date chosen by the user;
+- `currency`: explicit three-letter uppercase ISO 4217 code; no default is inferred;
 - `funds`: unique funds with positive integer `available_cents` and kind `restricted` or
   `unrestricted`;
 - restricted funds: at least one explicit `allowed_programs`, `allowed_categories`, `starts_on`, or

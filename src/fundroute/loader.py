@@ -16,6 +16,7 @@ MAX_INPUT_BYTES = 1_048_576
 MAX_MONEY_CENTS = 1_000_000_000_000
 ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}\Z")
 DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
+CURRENCY_PATTERN = re.compile(r"[A-Z]{3}\Z")
 
 
 class InputError(ValueError):
@@ -94,6 +95,12 @@ def _money(value: object, path: str) -> int:
         _fail(path, "must be a positive integer number of cents")
     if not 1 <= value <= MAX_MONEY_CENTS:
         _fail(path, f"must be between 1 and {MAX_MONEY_CENTS} cents")
+    return value
+
+
+def _currency(value: object) -> str:
+    if not isinstance(value, str) or CURRENCY_PATTERN.fullmatch(value) is None:
+        _fail("currency", "must be a three-letter uppercase ISO 4217 code")
     return value
 
 
@@ -197,7 +204,7 @@ def _scenario(value: object) -> Scenario:
     data = _object(value, "root")
     _exact_keys(
         data,
-        required=("schema_version", "organization", "as_of", "funds", "expenses"),
+        required=("schema_version", "organization", "as_of", "currency", "funds", "expenses"),
         path="root",
     )
     if isinstance(data["schema_version"], bool) or data["schema_version"] != 1:
@@ -215,6 +222,7 @@ def _scenario(value: object) -> Scenario:
     return Scenario(
         organization=_text(data["organization"], "organization"),
         as_of=_date(data["as_of"], "as_of"),
+        currency=_currency(data["currency"]),
         funds=funds,
         expenses=expenses,
     )

@@ -14,6 +14,7 @@ def valid_case() -> dict[str, object]:
         "schema_version": 1,
         "organization": "Harbor House",
         "as_of": "2026-08-27",
+        "currency": "USD",
         "funds": [
             {
                 "id": "youth-flex",
@@ -61,6 +62,7 @@ def test_loads_typed_scenario_and_raw_source_digest(tmp_path: Path) -> None:
     assert loaded.source_sha256 == hashlib.sha256(path.read_bytes()).hexdigest()
     assert loaded.scenario.organization == "Harbor House"
     assert loaded.scenario.as_of.isoformat() == "2026-08-27"
+    assert loaded.scenario.currency == "USD"
     assert loaded.scenario.funds[0].id == "youth-flex"
     assert loaded.scenario.funds[0].restrictions.allowed_programs == frozenset({"youth"})
     assert loaded.scenario.funds[1].kind == "unrestricted"
@@ -150,6 +152,16 @@ def test_rejects_unknown_fields_instead_of_ignoring_typos(tmp_path: Path) -> Non
     data["organisaton"] = "typo"
 
     with pytest.raises(InputError, match="organisaton") as caught:
+        load_scenario(write_case(tmp_path, data))
+
+    assert caught.value.code == "INVALID_SCHEMA"
+
+
+def test_rejects_missing_or_non_iso_currency(tmp_path: Path) -> None:
+    data = valid_case()
+    data["currency"] = "usd"
+
+    with pytest.raises(InputError, match="currency") as caught:
         load_scenario(write_case(tmp_path, data))
 
     assert caught.value.code == "INVALID_SCHEMA"
