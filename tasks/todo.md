@@ -3,7 +3,7 @@
 - [x] Research local/prior projects and multiple GitHub query families.
 - [x] Reject highly similar gallery-wall and seller-cart candidates.
 - [x] Freeze objective, non-goals, public commands, exit codes, and success criteria.
-- [ ] Initialize Git and package metadata.
+- [x] Initialize Git and package metadata.
 - [ ] RED/GREEN: strict input boundary.
 - [ ] RED/GREEN: exact restricted allocation and unrestricted fill.
 - [ ] RED/GREEN: findings and independent small-case oracle.
