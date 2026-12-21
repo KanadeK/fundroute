@@ -3,7 +3,7 @@
 [![CI](https://github.com/KanadeK/fundroute/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/fundroute/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/fundroute)](https://github.com/KanadeK/fundroute/releases/latest)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-1f6f50)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **An offline exact-route planner for reviewed nonprofit fund restrictions and expenses.**
 
